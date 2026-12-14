@@ -1,0 +1,46 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { EstilosTexto } from './blocks'
+
+<Meta title="Arte Norte/Fundamentos/Tipografía" />
+
+# Tipografía
+
+Una sola familia, **Inter**, y siete estilos de texto. Usa siempre el estilo; no cambies tamaño ni peso a mano.
+
+<EstilosTexto />
+
+## Cómo se usa en código
+
+Cada estilo de texto de Figma existe de dos formas:
+
+- **Token** `--text-<estilo>`: el valor completo de `font` (peso, tamaño, interlineado y familia).
+- **Clase** `.text-<estilo>`: aplica el token y, si hace falta, el subrayado (Enlace) o el espaciado entre letras (Portada).
+
+```css
+.tarjeta__titulo {
+  font: var(--text-titulo-2);
+  color: var(--color-text-primary);
+}
+```
+
+```tsx
+<p className="text-pequeno">Ref. lote 0423</p>
+```
+
+Los tamaños vienen de las variables de Medidas de Figma:
+
+| Variable en Figma | CSS | Tamaño | Estilos que la usan |
+|---|---|---|---|
+| `font-size/small` | `--font-size-small` | 14 px · 0,875 rem | Pequeño |
+| `font-size/body` | `--font-size-body` | 16 px · 1 rem | Cuerpo, Botón, Enlace |
+| `font-size/heading-2` | `--font-size-heading-2` | 24 px · 1,5 rem | Título 2 |
+| `font-size/heading-1` | `--font-size-heading-1` | 36 px · 2,25 rem | Título 1 |
+| `font-size/display` | `--font-size-display` | 72 px · 4,5 rem | Portada |
+
+## Buenas prácticas
+
+- Un solo **Título 1** por pantalla.
+- Respeta el orden de títulos (`h1`, `h2`, `h3`…). El estilo visual se elige con la clase, no con la etiqueta.
+- **Portada** es solo para la portada del sistema; no se usa en las pantallas de la tienda.
+- Los enlaces siempre van subrayados: el color por sí solo no basta para distinguirlos.
+- Los tamaños están en `rem`, así respetan el tamaño de letra que elija cada persona en su navegador.

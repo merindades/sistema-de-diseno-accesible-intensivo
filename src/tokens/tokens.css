@@ -1,0 +1,138 @@
+/*
+ * Arte Norte · Tokens del sistema de diseño
+ *
+ * Fuente de verdad: variables de Figma (archivo "Arte Norte · Sistema de diseño").
+ * Leídas el 11/12/2026. No edites valores a mano: si Figma cambia, se vuelve a leer.
+ *
+ * Traducción de nombres (página "Documentación" de Figma):
+ *   la barra se cambia por un guion y se añaden dos guiones delante.
+ *   color/background/card  →  --color-background-card
+ *
+ * Unidades:
+ *   - space/* y font-size/* en rem, como indica la descripción de cada variable en Figma
+ *     (space/6-8 y font-size/display no tienen descripción: se ha usado la misma base, 1rem = 16 px).
+ *   - El resto en px, como están en Figma. opacity/disabled está en % en Figma (40) → 0.4.
+ */
+
+:root {
+  /* ─────────────────────────────────────────────
+   * Paleta · colores en bruto
+   * No los uses en componentes: usa siempre un rol.
+   * ───────────────────────────────────────────── */
+  --blanco: #ffffff;
+  --crema-100: #f6f0e2;
+  --gris-400: #8c8c8c;
+  --gris-600: #595959;
+  --tinta-900: #161616;
+  --teja-500: #c8553d;
+  --teja-700: #a63d2a;
+  --rojo-700: #b42318;
+  --rojo-100: #fdecea;
+  --verde-700: #1e6b3a;
+  --verde-100: #e6f2ea;
+
+  /* ─────────────────────────────────────────────
+   * Roles · modo Claro
+   * ───────────────────────────────────────────── */
+  /* Fondo de todas las páginas. */
+  --color-background-page: var(--blanco);
+  /* Fondo de las tarjetas de obra y de los diálogos. */
+  --color-background-card: var(--crema-100);
+  /* Texto principal y títulos. Sobre page y card. */
+  --color-text-primary: var(--tinta-900);
+  /* Texto secundario: autoría, técnica, fechas. Sobre page y card. */
+  --color-text-secondary: var(--gris-600);
+  /* Notas pequeñas: referencia del lote, pies de foto. Sobre page y card. */
+  --color-text-tertiary: var(--gris-400);
+  /* Botones principales, enlaces y la opción elegida. Sobre page y card. */
+  --color-action: var(--tinta-900);
+  /* Texto e iconos encima de color/action. */
+  --color-on-action: var(--blanco);
+  /* Detalles de marca y titulares grandes. Sobre page. */
+  --color-brand: var(--teja-700);
+  /* Contorno de foco de todos los componentes. Sobre page y card. */
+  --color-focus: var(--teja-700);
+  /* Borde de campos y botones secundarios. Sobre page y card. */
+  --color-border: var(--gris-600);
+  /* Texto e icono de error. Sobre color/background/error. */
+  --color-error: var(--rojo-700);
+  /* Fondo del mensaje de error. */
+  --color-background-error: var(--rojo-100);
+  /* Texto e icono de éxito. Sobre color/background/success. */
+  --color-success: var(--verde-700);
+  /* Fondo del mensaje de éxito. */
+  --color-background-success: var(--verde-100);
+
+  /* ─────────────────────────────────────────────
+   * Medidas
+   * ───────────────────────────────────────────── */
+  /* Espacio · escala con base de 4 px */
+  --space-1: 0.25rem; /* 4 px */
+  --space-2: 0.5rem; /* 8 px */
+  --space-3: 1rem; /* 16 px */
+  --space-4: 1.5rem; /* 24 px */
+  --space-5: 2rem; /* 32 px */
+  --space-6: 3rem; /* 48 px */
+  --space-7: 4rem; /* 64 px */
+  --space-8: 6rem; /* 96 px */
+
+  /* Foco */
+  --focus-width: 3px; /* Grosor del contorno de foco. */
+  --focus-offset: 2px; /* Separación entre el componente y su contorno de foco. */
+
+  /* Tamaño mínimo del área de pulsación: 44 × 44 px. */
+  --target-min: 44px;
+
+  /* Radios */
+  --radius-control: 6px; /* Esquinas de botones y campos. */
+  --radius-card: 12px; /* Esquinas de tarjetas y diálogos. */
+
+  /* Tamaños de letra */
+  --font-size-small: 0.875rem; /* 14 px */
+  --font-size-body: 1rem; /* 16 px */
+  --font-size-heading-2: 1.5rem; /* 24 px */
+  --font-size-heading-1: 2.25rem; /* 36 px */
+  --font-size-display: 4.5rem; /* 72 px */
+
+  /* Opacidad de un control desactivado (40 % en Figma).
+     Un control desactivado no necesita cumplir el contraste mínimo (WCAG 1.4.3). */
+  --opacity-disabled: 0.4;
+
+  /* Grosor del borde de los controles (caja de la casilla, campos). */
+  --border-width: 2px;
+
+  /* ─────────────────────────────────────────────
+   * Estilos de texto de Figma
+   *
+   * En Figma son estilos de texto, no variables. Los valores de familia, peso,
+   * interlineado y espaciado salen de cada estilo; el tamaño usa su variable
+   * font-size/* aunque en Figma solo Portada y Enlace la tienen enlazada.
+   * Nombre: "text-" + nombre del estilo sin tildes ni espacios.
+   * ───────────────────────────────────────────── */
+  --text-font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
+
+  /* Título 1 · Inter Bold · 36 px · interlineado 120 % */
+  --text-titulo-1: 700 var(--font-size-heading-1) / 1.2 var(--text-font-family);
+  /* Título 2 · Inter Semi Bold · 24 px · interlineado 120 % */
+  --text-titulo-2: 600 var(--font-size-heading-2) / 1.2 var(--text-font-family);
+  /* Cuerpo · Inter Regular · 16 px · interlineado 150 % */
+  --text-cuerpo: 400 var(--font-size-body) / 1.5 var(--text-font-family);
+  /* Pequeño · Inter Regular · 14 px · interlineado 150 % */
+  --text-pequeno: 400 var(--font-size-small) / 1.5 var(--text-font-family);
+  /* Botón · Inter Semi Bold · 16 px · interlineado 150 % */
+  --text-boton: 600 var(--font-size-body) / 1.5 var(--text-font-family);
+  /* Enlace · Cuerpo con subrayado */
+  --text-enlace: 400 var(--font-size-body) / 1.5 var(--text-font-family);
+  /* Portada · Inter Bold · 72 px · interlineado 110 % · espaciado −2 % */
+  --text-portada: 700 var(--font-size-display) / 1.1 var(--text-font-family);
+  --text-portada-letter-spacing: -0.02em;
+}
+
+/* Clases de utilidad para aplicar un estilo de texto completo */
+.text-titulo-1 { font: var(--text-titulo-1); }
+.text-titulo-2 { font: var(--text-titulo-2); }
+.text-cuerpo { font: var(--text-cuerpo); }
+.text-pequeno { font: var(--text-pequeno); }
+.text-boton { font: var(--text-boton); }
+.text-enlace { font: var(--text-enlace); text-decoration: underline; }
+.text-portada { font: var(--text-portada); letter-spacing: var(--text-portada-letter-spacing); }

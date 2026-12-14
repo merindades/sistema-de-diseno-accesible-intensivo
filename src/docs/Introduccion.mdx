@@ -1,0 +1,59 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { Portada } from './blocks'
+
+<Meta title="Arte Norte/Introducción" />
+
+<Portada />
+
+# Cómo usar este sistema
+
+**Arte Norte** es el sistema de diseño de una tienda de arte en línea. Esta librería convierte en código lo que está diseñado en Figma: los mismos tokens, los mismos componentes y los mismos nombres.
+
+<a href="https://www.figma.com/design/KrAoZgQNefWrEZzmOmqxUr/Arte-Norte-%C2%B7-Sistema-de-dise%C3%B1o--Copy-?node-id=279-18" target="_blank" rel="noreferrer">Abrir el archivo en Figma</a>
+
+## Reglas de oro
+
+1. **El diseño es la fuente de verdad y está en Figma.** Si algo no está en Figma, no se inventa en código.
+2. **Mismos nombres que en Figma**, en los tokens, en los componentes y en sus propiedades.
+3. **Solo tokens.** Nada de colores en hexadecimal ni medidas escritas a mano en los componentes.
+4. **Si el código y Figma no coinciden, se pregunta antes de cambiar nada.**
+
+## Las tres reglas de Figma
+
+Vienen de la página *Documentación* del archivo de Figma y valen igual en el código:
+
+| | Regla | En el código |
+|---|---|---|
+| 1 | **Usa roles, no paleta.** La paleta puede cambiar; el rol no. | `var(--color-action)` sí · `var(--tinta-900)` no |
+| 2 | **Usa los componentes, no los redibujes.** Si falta una variante, se añade al componente. | Se importa `Boton` desde `src/ui`; no se copia su CSS en otro sitio |
+| 3 | **Todo control tiene nombre.** Cada botón, campo, enlace y casilla lleva un nombre accesible. | Texto visible, `aria-label` o `<label>` según indique la ficha del componente |
+
+## Cómo se traducen los nombres
+
+La barra se cambia por un guion y se añaden dos guiones delante. En CSS se usa con `var()`.
+
+| Variable en Figma | Colección | Variable en CSS |
+|---|---|---|
+| `color/action` | Roles | `--color-action` |
+| `color/background/card` | Roles | `--color-background-card` |
+| `crema-100` | Paleta | `--crema-100` |
+| `space/4` | Medidas | `--space-4` |
+| `radius/control` | Medidas | `--radius-control` |
+| `font-size/body` | Medidas | `--font-size-body` |
+
+Todos los tokens están en `src/tokens/tokens.css`.
+
+```css
+.tarjeta {
+  background: var(--color-background-card);
+  border-radius: var(--radius-card);
+  padding: var(--space-4);
+  font: var(--text-cuerpo);
+}
+```
+
+## Fundamentos
+
+- **[Color](?path=/docs/arte-norte-fundamentos-color--docs)**: paleta, roles y contraste de cada combinación.
+- **[Tipografía](?path=/docs/arte-norte-fundamentos-tipografía--docs)**: una familia, Inter, y siete estilos de texto.
+- **[Espacio y forma](?path=/docs/arte-norte-fundamentos-espacio-y-forma--docs)**: escala de espacio, radios, foco, tamaño mínimo y otras medidas.
