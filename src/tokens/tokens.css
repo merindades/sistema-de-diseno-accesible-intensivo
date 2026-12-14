@@ -2,7 +2,7 @@
  * Arte Norte · Tokens del sistema de diseño
  *
  * Fuente de verdad: variables de Figma (archivo "Arte Norte · Sistema de diseño").
- * Leídas el 11/12/2026. No edites valores a mano: si Figma cambia, se vuelve a leer.
+ * Leídas el 14/12/2026. No edites valores a mano: si Figma cambia, se vuelve a leer.
  *
  * Traducción de nombres (página "Documentación" de Figma):
  *   la barra se cambia por un guion y se añaden dos guiones delante.
@@ -51,7 +51,7 @@
   /* Detalles de marca y titulares grandes. Sobre page. */
   --color-brand: var(--teja-700);
   /* Contorno de foco de todos los componentes. Sobre page y card. */
-  --color-focus: var(--teja-700);
+  --color-focus: var(--tinta-900);
   /* Borde de campos y botones secundarios. Sobre page y card. */
   --color-border: var(--gris-600);
   /* Texto e icono de error. Sobre color/background/error. */

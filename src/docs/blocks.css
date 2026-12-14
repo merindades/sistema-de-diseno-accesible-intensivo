@@ -36,7 +36,7 @@
 }
 
 /* Notas de la documentación. Usan text/secondary a propósito:
-   text/tertiary no llega a 4,5:1 para texto pequeño (ver página Color). */
+   text/tertiary no llega a 4,5:1 para texto pequeño (ver página Color / Roles). */
 .fd-terciario {
   font: var(--text-pequeno);
   color: var(--color-text-secondary);
