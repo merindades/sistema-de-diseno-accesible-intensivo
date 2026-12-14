@@ -1,0 +1,32 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { Roles } from '../blocks'
+
+<Meta title="Arte Norte/Fundamentos/Color/Roles" />
+
+# Roles
+
+Los componentes usan siempre un rol, nunca un color de la paleta. Cada rol dice **para qué** sirve un color (`color/action`, `color/text/secondary`…), apunta a un color de [Paleta](?path=/docs/arte-norte-fundamentos-color-paleta--docs) y llega al código como variable CSS.
+
+Es la colección **Roles** de Figma. Por ahora tiene un solo modo, **Claro**.
+
+```css
+.boton {
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+```
+
+## Contraste
+
+Cada tarjeta muestra el contraste del rol sobre los fondos donde Figma dice que se usa. Se calcula en vivo con los valores de `tokens.css`.
+
+- **Texto** (texto, enlaces y botones con texto) necesita **4,5:1** para cumplir WCAG AA.
+- **No textual** (bordes, anillo de foco, iconos) necesita **3:1**.
+
+<Roles />
+
+## Antes de usar un rol
+
+1. Busca el rol que describe **para qué** lo usas, no el color que quieres ver.
+2. Comprueba en esta página que cumple el contraste sobre el fondo donde lo vas a poner.
+3. Si ningún rol encaja, no uses la paleta: hay que proponer un rol nuevo en Figma.

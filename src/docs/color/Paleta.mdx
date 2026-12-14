@@ -1,0 +1,32 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { Paleta } from '../blocks'
+
+<Meta title="Arte Norte/Fundamentos/Color/Paleta" />
+
+# Paleta
+
+Los once colores en bruto del sistema, con nombre de material y tono (`tinta-900`, `crema-100`…). Es la colección **Paleta** de Figma.
+
+La paleta solo sirve para definir [roles](?path=/docs/arte-norte-fundamentos-color-roles--docs). **Los componentes nunca la usan directamente**: la paleta puede cambiar; el rol no.
+
+## Colores
+
+Debajo de cada color aparecen su valor, su variable CSS y los roles que lo usan.
+
+<Paleta />
+
+## Cómo se usa en código
+
+```css
+/* Bien: la paleta solo se usa para definir un rol, en tokens.css */
+:root { --color-action: var(--tinta-900); }
+
+/* Mal: un componente que usa la paleta o un valor en crudo */
+.boton { background: var(--tinta-900); color: #fff; }
+```
+
+## Si necesitas un color nuevo
+
+1. Comprueba primero si ya hay un [rol](?path=/docs/arte-norte-fundamentos-color-roles--docs) que sirva para lo que quieres.
+2. Si no lo hay, el color se añade primero en la colección Paleta de Figma.
+3. Después se crea en Figma el rol que apunta a ese color, y los dos se traen al código.
