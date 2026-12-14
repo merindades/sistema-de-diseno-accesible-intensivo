@@ -1,0 +1,69 @@
+/* Figma: Botón (página Componentes) y Botón de peligro (página ↳ Botón) */
+
+.boton {
+  /*
+   * Excepción a «solo tokens»: en Figma el borde del Secundario mide 1 px y no
+   * tiene variable (border/width vale 2 px). Cuando exista, se cambia aquí.
+   */
+  --boton-borde: 1px;
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius-control);
+  font: var(--text-boton);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.boton svg {
+  flex: none;
+}
+
+.boton--principal {
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+
+.boton--secundario {
+  background: var(--color-background-page);
+  color: var(--color-action);
+  border: var(--boton-borde) solid var(--color-border);
+}
+
+.boton--peligro {
+  background: var(--color-error);
+  color: var(--color-on-action);
+}
+
+/* Estado Sobre: en Figma solo lo tiene el Botón de peligro.
+   Sombra interior en vez de borde, para que el botón no cambie de tamaño. */
+.boton--peligro[data-hovered] {
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-text-primary);
+}
+
+/* Estado Foco */
+.boton[data-focus-visible] {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* Estado Desactivado */
+.boton[data-disabled] {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+/* Modo de contraste alto de Windows: los fondos desaparecen y el borde marca el botón */
+@media (forced-colors: active) {
+  .boton {
+    border: var(--boton-borde) solid ButtonText;
+  }
+}

@@ -1,0 +1,101 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as BotonStories from './Boton.stories'
+
+<Meta of={BotonStories} />
+
+# Botón
+
+Lanza una acción en la página: pagar, quitar, confirmar. Si lleva a otra página, usa Enlace.
+
+<Canvas of={BotonStories.Principal} />
+
+<Controls of={BotonStories.Principal} />
+
+## Variantes
+
+### Principal
+
+La acción principal de cada vista. Es la del ejemplo de arriba.
+
+### Secundario
+
+El resto de acciones.
+
+<Canvas of={BotonStories.Secundario} />
+
+### Peligro
+
+Para acciones que destruyen algo y no se pueden deshacer. En Figma es el componente *Botón de peligro*. Al pasar el ratón por encima aparece un borde oscuro.
+
+<Canvas of={BotonStories.Peligro} />
+
+## Con icono
+
+El icono es opcional y decorativo: el nombre lo da el texto.
+
+<Canvas of={BotonStories.ConIcono} />
+
+<Canvas of={BotonStories.PeligroConIcono} />
+
+## Solo icono
+
+Aunque el texto no se vea, hay que escribirlo: es el nombre que anuncia el lector de pantalla.
+
+<Canvas of={BotonStories.SoloIcono} />
+
+## Foco
+
+Al llegar con el teclado aparece un anillo de 3 px alrededor. Pruébalo: pulsa Tab hasta cualquier botón de esta página. La historia [Foco](?path=/story/arte-norte-átomos-botón--foco) lo muestra fijo.
+
+## Desactivado
+
+No recibe foco ni responde.
+
+<Canvas of={BotonStories.Desactivado} />
+
+<Canvas of={BotonStories.SecundarioDesactivado} />
+
+<Canvas of={BotonStories.PeligroDesactivado} />
+
+## Anatomía
+
+1. **Icono.** Opcional y decorativo.
+2. **Texto.** Un verbo que dice qué pasa al pulsar: «Pagar», «Quitar».
+3. **Contenedor.** Mínimo 44 × 44 px. El anillo de foco se dibuja fuera, a 2 px.
+
+## Uso
+
+- **Haz:** una sola acción principal por pantalla. Las demás, secundarias.
+- **No hagas:** no pongas dos botones principales juntos; nadie sabe cuál es el importante.
+
+## Accesibilidad
+
+**Nombre accesible.** Es el texto visible. Si el botón se repite en una lista, añade el objeto con `label`: «Quitar de la cesta: Arco».
+
+| Tecla | Qué hace |
+|---|---|
+| Tab | Lleva el foco al botón |
+| Intro o Espacio | Lo activa |
+
+## En código
+
+Está construido sobre `Button` de React Aria. Para desactivarlo, `isDisabled`.
+
+```tsx
+import { Boton } from './ui'
+
+<Boton texto="Pagar" onPress={pagar} />
+<Boton variante="secundario" texto="Seguir comprando" onPress={volver} />
+<Boton variante="peligro" texto="Quitar" label="Quitar de la cesta: Arco" mostrarIcono onPress={quitar} />
+```
+
+| Propiedad en Figma | En código |
+|---|---|
+| Texto | `texto` |
+| Mostrar texto | `mostrarTexto` |
+| Mostrar icono | `mostrarIcono` |
+| Icono | `icono` |
+| Variante: Principal, Secundario | `variante="principal"`, `variante="secundario"` |
+| Componente Botón de peligro | `variante="peligro"` |
+| Estado: Desactivado | `isDisabled` |
+| Estado: Foco, Sobre | Automáticos |
