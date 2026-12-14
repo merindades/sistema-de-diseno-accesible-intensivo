@@ -45,7 +45,7 @@ Los tokens están en `src/tokens/tokens.css` y salen de las tres colecciones de 
 | Node.js / npm | 26 LTS / 11 | Ejecutar todo |
 | Vite | 8 | Servidor de desarrollo y build |
 | React | 19 | Componentes |
-| React Aria | — (aún no instalado) | Base accesible de los componentes, según Figma |
+| React Aria | 1 (`react-aria-components`) | Base accesible de los componentes, según Figma |
 | TypeScript | 7 (`tsc`) + 6 (para Storybook) | Tipos |
 | Storybook | 11 (`@storybook/react-vite`) | Catálogo y documentación de componentes |
 | Addons | `addon-docs`, `addon-a11y` | Documentación automática y revisión de accesibilidad |
@@ -73,8 +73,26 @@ src/
   tokens/
     tokens.css       # Variables de Figma convertidas a CSS
   docs/              # Páginas de documentación de Storybook (Fundamentos…)
-  ui/                # Componentes del sistema (uno por carpeta), como indica Figma
+  ui/                # Componentes del sistema, ordenados por Atomic Design
+    index.ts         # Exporta todos: import { Boton } from './ui', como indica Figma
+    atomos/          # Un componente por carpeta
+    moleculas/       # (cuando haya alguna)
+    organismos/      # (cuando haya alguno)
 ```
+
+## Atomic Design
+
+Los componentes se ordenan por niveles, en las carpetas de `src/ui` y en las secciones de Storybook (`title: 'Arte Norte/Átomos/Botón'`):
+
+| Nivel | Qué es | Componentes |
+|---|---|---|
+| **Átomos** | Una sola pieza que no se puede dividir | Botón, Enlace, Casilla, iconos |
+| **Moléculas** | Varias piezas que funcionan como una | Campo de texto, Campo de cantidad, Deslizador, Aviso |
+| **Organismos** | Bloques completos hechos con átomos y moléculas | Diálogo de confirmación, Tarjeta de producto |
+| **Plantillas** | Estructura de una pantalla, sin contenido real | Página *Plantillas* de Figma |
+| **Páginas** | Plantillas con contenido real | Página *Pantallas* de Figma |
+
+Un nivel solo puede usar piezas de niveles anteriores. El orden del menú está en `.storybook/main.ts`.
 
 ## Componentes
 
@@ -95,19 +113,20 @@ La página *Documentación* de Figma fija qué componente de código corresponde
 Cada componente va en su propia carpeta:
 
 ```
-src/ui/Boton/
+src/ui/atomos/Boton/
   Boton.tsx          # El componente
   Boton.css          # Sus estilos, solo con tokens
   Boton.stories.tsx  # Sus historias en Storybook
+  Boton.mdx          # Su documentación, a partir de la ficha ↳ de Figma
   index.ts           # export { Boton } from './Boton'
 ```
 
 Normas:
 
-1. **Nombres de Figma.** El nombre del componente es el de la tabla de arriba. Las props y sus valores se llaman como las propiedades y variantes del componente en Figma. Lee la ficha ↳ del componente antes de empezar.
+1. **Nombres de Figma.** El nombre del componente es el de la tabla de arriba. Las props y sus valores se llaman como las propiedades y variantes del componente en Figma. En código van sin tildes ni espacios y empiezan en minúscula: *Mostrar icono* → `mostrarIcono`, *Variante: Principal* → `variante="principal"`. Lee la ficha ↳ del componente antes de empezar.
 2. **Props tipadas** con una `interface` y un comentario JSDoc en cada prop; Storybook usa esos comentarios en la tabla de Docs.
 3. **Solo tokens en el CSS**: colores con roles (`--color-*`), espacios con `--space-*`, radios con `--radius-*`, etc.
-4. **Historias**: una por cada variante o estado de Figma (por defecto, desactivado, error…), con `tags: ['autodocs']`.
+4. **Historias**: una por cada variante o estado de Figma (por defecto, desactivado, error…), y una página `.mdx` enlazada con `<Meta of={…} />`. Usa el Botón como modelo.
 5. **Exporta** cada componente nuevo desde `src/ui/index.ts`.
 
 ## Accesibilidad (obligatoria)
@@ -130,3 +149,4 @@ Normas:
 - Node está instalado en `/usr/local/bin`. Si `node` no aparece, añade esa ruta al `PATH`.
 - `typescript` apunta a TypeScript 6 (`npm:@typescript/typescript6`) porque Storybook lo necesita para leer las props. El comando `tsc` usa TypeScript 7 (`@typescript/native`). Mantén las dos entradas.
 - `@storybook/addon-vitest` está instalado, pero los tests de componentes aún **no están configurados**: el botón "Run tests" de Storybook no funciona todavía.
+- **Excepción a «solo tokens»:** el borde de 1 px del Botón secundario no tiene variable en Figma (`border/width` vale 2 px). Está en `--boton-borde`, en `Boton.css`, por decisión de la dueña del proyecto. Cuando exista la variable, se sustituye.
