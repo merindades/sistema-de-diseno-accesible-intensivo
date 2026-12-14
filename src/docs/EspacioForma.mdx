@@ -1,0 +1,65 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { EscalaEspacio, Radios, Foco, OtrasMedidas } from './blocks'
+
+<Meta title="Arte Norte/Fundamentos/Espacio y forma" />
+
+# Espacio y forma
+
+Los espacios salen de una escala corta con base de 4 px. Radios, foco y tamaño mínimo son variables de la colección **Medidas** de Figma.
+
+## Espacio
+
+Úsalo para márgenes, rellenos y separaciones (`gap`). Está en `rem` para que crezca con el tamaño de letra.
+
+<EscalaEspacio />
+
+```css
+.tarjeta {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+```
+
+## Radio
+
+<Radios />
+
+## Foco y objetivo mínimo
+
+Todos los componentes que se pueden usar con el teclado muestran el mismo anillo de foco.
+
+<Foco />
+
+```css
+.boton:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.boton {
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+}
+```
+
+## Otras medidas
+
+Estas dos variables también están en la colección Medidas, aunque no aparecen en la página Fundamentos de Figma.
+
+<OtrasMedidas />
+
+## Resumen de Medidas
+
+| Variable en Figma | CSS | Valor | Para qué |
+|---|---|---|---|
+| `space/1` … `space/8` | `--space-1` … `--space-8` | 4 · 8 · 16 · 24 · 32 · 48 · 64 · 96 px | Espacios |
+| `radius/control` | `--radius-control` | 6 px | Botones, campos y avisos |
+| `radius/card` | `--radius-card` | 12 px | Tarjetas y diálogos |
+| `focus/width` | `--focus-width` | 3 px | Grosor del anillo de foco |
+| `focus/offset` | `--focus-offset` | 2 px | Separación del anillo de foco |
+| `target/min` | `--target-min` | 44 px | Área mínima de pulsación |
+| `border/width` | `--border-width` | 2 px | Borde de campos y casillas |
+| `opacity/disabled` | `--opacity-disabled` | 40 % | Controles desactivados |
+| `font-size/*` | `--font-size-*` | ver Tipografía | Tamaños de letra |

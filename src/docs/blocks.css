@@ -1,0 +1,325 @@
+/*
+ * Estilos de las páginas de Fundamentos.
+ * Solo tokens: ningún color ni medida escrita a mano.
+ */
+
+.fd-paleta,
+.fd-rejilla,
+.fd-grupo,
+.fd-estilos,
+.fd-escala,
+.fd-portada {
+  font: var(--text-cuerpo);
+  color: var(--color-text-primary);
+}
+
+.fd-paleta p,
+.fd-rejilla p,
+.fd-estilos p,
+.fd-portada p,
+.fd-grupo p {
+  margin: 0;
+}
+
+.fd-codigo {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--font-size-small);
+  color: var(--color-text-primary);
+  background: var(--color-background-card);
+  border-radius: var(--radius-control);
+  padding: 0 var(--space-1);
+}
+
+.fd-secundario {
+  font: var(--text-pequeno);
+  color: var(--color-text-secondary);
+}
+
+/* Notas de la documentación. Usan text/secondary a propósito:
+   text/tertiary no llega a 4,5:1 para texto pequeño (ver página Color). */
+.fd-terciario {
+  font: var(--text-pequeno);
+  color: var(--color-text-secondary);
+}
+
+.fd-aviso-texto {
+  font: var(--text-pequeno);
+  color: var(--color-error);
+}
+
+/* ───────────── Rejillas ───────────── */
+
+.fd-rejilla,
+.fd-paleta {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-8) * 2.5), 1fr));
+  gap: var(--space-4);
+  margin-block: var(--space-4);
+}
+
+.fd-paleta {
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-8) * 1.75), 1fr));
+  gap: var(--space-3);
+}
+
+.fd-grupo {
+  margin-block: var(--space-6);
+}
+
+.fd-grupo h3 {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-primary);
+}
+
+/* ───────────── Paleta ───────────── */
+
+.fd-paleta__item {
+  margin: 0;
+}
+
+.fd-paleta__item figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-2);
+}
+
+.fd-paleta__muestra,
+.fd-rol__muestra {
+  height: calc(var(--space-8) - var(--space-2));
+  border-radius: var(--radius-control);
+  border: var(--border-width) solid var(--color-background-card);
+}
+
+.fd-paleta__muestra {
+  height: var(--space-7);
+}
+
+/* ───────────── Roles ───────────── */
+
+.fd-rol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.fd-rol__nombre {
+  margin: var(--space-1) 0 0;
+  font: var(--text-boton);
+  color: var(--color-text-primary);
+}
+
+.fd-contrastes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font: var(--text-pequeno);
+}
+
+.fd-contrastes li {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+}
+
+.fd-cumple {
+  color: var(--color-success);
+  background: var(--color-background-success);
+}
+
+.fd-no-cumple {
+  color: var(--color-error);
+  background: var(--color-background-error);
+}
+
+.fd-cumple .fd-terciario,
+.fd-no-cumple .fd-terciario {
+  color: inherit;
+}
+
+/* ───────────── Tipografía ───────────── */
+
+.fd-estilos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-block: var(--space-4);
+}
+
+.fd-estilo {
+  display: grid;
+  grid-template-columns: minmax(calc(var(--space-8) * 3), 1fr) 2fr;
+  gap: var(--space-5);
+  align-items: center;
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-background-card);
+  border-radius: var(--radius-card);
+}
+
+.fd-estilo__datos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.fd-estilo .fd-codigo {
+  background: var(--color-background-page);
+}
+
+.fd-estilo__muestra {
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+/* ───────────── Espacio y forma ───────────── */
+
+.fd-escala {
+  list-style: none;
+  margin: var(--space-4) 0;
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  background: var(--color-background-card);
+  border-radius: var(--radius-card);
+}
+
+.fd-escala__fila {
+  display: grid;
+  grid-template-columns: var(--space-8) calc(var(--space-8) * 1.25) calc(var(--space-8) * 1.5) 1fr;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.fd-escala__nombre {
+  font: var(--text-boton);
+}
+
+.fd-escala__barra {
+  display: block;
+  height: var(--space-3);
+  background: var(--color-brand);
+  border-radius: var(--space-1);
+}
+
+.fd-forma {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--color-background-card);
+  border-radius: var(--radius-card);
+}
+
+.fd-forma--columna {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.fd-forma > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.fd-forma__radio {
+  flex: none;
+  width: calc(var(--space-7) + var(--space-2));
+  height: calc(var(--space-7) + var(--space-2));
+  background: var(--color-background-page);
+  border: var(--border-width) solid var(--color-border);
+}
+
+.fd-foco__muestras {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: var(--space-4) !important;
+  padding: var(--space-2);
+}
+
+.fd-boton-demo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  min-width: var(--target-min);
+  padding: 0 var(--space-3);
+  font: var(--text-boton);
+  color: var(--color-on-action);
+  background: var(--color-action);
+  border: none;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.fd-boton-demo--foco,
+.fd-boton-demo:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.fd-boton-demo--desactivado {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+.fd-objetivo {
+  width: var(--target-min);
+  height: var(--target-min);
+  border: var(--border-width) dashed var(--color-brand);
+  border-radius: var(--radius-control);
+}
+
+.fd-borde-demo {
+  width: 100%;
+  height: var(--target-min);
+  background: var(--color-background-page);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+
+/* ───────────── Portada ───────────── */
+
+.fd-portada {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-7) var(--space-6);
+  background: var(--color-background-card);
+  border-radius: var(--radius-card);
+  margin-bottom: var(--space-5);
+}
+
+.fd-portada h1 {
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+.fd-portada__etiqueta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: var(--text-pequeno);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-6) !important;
+}
+
+.fd-portada__punto {
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  background: var(--color-brand);
+}
+
+.fd-portada__linea {
+  width: var(--space-7);
+  height: var(--space-2);
+  background: var(--color-brand);
+}
+
+.fd-portada__subtitulo {
+  color: var(--color-brand);
+  margin-bottom: var(--space-3) !important;
+}
