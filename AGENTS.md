@@ -74,7 +74,6 @@ src/
     tokens.css       # Variables de Figma convertidas a CSS
   docs/              # Páginas de documentación de Storybook (Fundamentos…)
   ui/                # Componentes del sistema (uno por carpeta), como indica Figma
-  stories/           # Ejemplos que generó Storybook: solo de referencia, se pueden borrar
 ```
 
 ## Componentes

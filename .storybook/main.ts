@@ -11,5 +11,9 @@ export default defineMain({
     "@storybook/addon-a11y",
     "@storybook/addon-docs"
   ],
-  "framework": "@storybook/react-vite"
+  "framework": "@storybook/react-vite",
+  // La Introducción va primero: es la página que se abre al entrar
+  "storySorts": [
+    { order: ['Arte Norte', ['Introducción', 'Fundamentos']] }
+  ]
 });
