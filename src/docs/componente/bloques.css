@@ -1,0 +1,334 @@
+/*
+ * Estilos de las páginas de documentación de las componentes.
+ * Solo tokens, como en las componentes. Prefijo fc- (ficha de componente).
+ */
+
+.fc-resumen,
+.fc-matriz,
+.fc-anatomia,
+.fc-tokens,
+.fc-uso,
+.fc-tarjetas,
+.fc-tarjeta,
+.fc-tabla,
+.fc-secundario {
+  font: var(--text-cuerpo);
+  color: var(--color-text-primary);
+}
+
+.fc-resumen p,
+.fc-anatomia p,
+.fc-tokens p,
+.fc-uso p,
+.fc-tarjeta p {
+  margin: 0;
+}
+
+.fc-secundario {
+  font: var(--text-pequeno);
+  color: var(--color-text-secondary);
+}
+
+.fc-codigo {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--font-size-small);
+  background: var(--color-background-card);
+  border-radius: var(--radius-control);
+  padding: 0 var(--space-1);
+}
+
+.fc-tecla {
+  display: inline-block;
+  font: var(--text-pequeno);
+  color: var(--color-text-primary);
+  background: var(--color-background-page);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-control);
+  padding: 0 var(--space-2);
+}
+
+.fc-resumen a,
+.fc-tarjeta a,
+.fc-historia {
+  color: var(--color-action);
+  font: var(--text-enlace);
+  text-decoration: underline;
+}
+
+.fc-resumen a:focus-visible,
+.fc-tarjeta a:focus-visible,
+.fc-historia:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+  border-radius: var(--radius-control);
+}
+
+/* ───────────── Resumen ───────────── */
+
+.fc-resumen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-block: var(--space-3) var(--space-5);
+}
+
+.fc-resumen__descripcion {
+  color: var(--color-text-secondary);
+}
+
+.fc-resumen__datos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  font: var(--text-pequeno);
+}
+
+.fc-chip {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+  background: var(--color-background-card);
+  color: var(--color-text-secondary);
+}
+
+.fc-chip--estable {
+  background: var(--color-background-success);
+  color: var(--color-success);
+}
+
+/* ───────────── Matriz de variantes ───────────── */
+
+.fc-matriz {
+  display: grid;
+  grid-template-columns: max-content repeat(var(--fc-columnas), minmax(0, 1fr));
+  gap: var(--space-3);
+  align-items: center;
+  margin-block: var(--space-4);
+}
+
+.fc-matriz__fila {
+  display: contents;
+}
+
+.fc-matriz__columna,
+.fc-matriz__nombre {
+  font: var(--text-pequeno);
+  color: var(--color-text-secondary);
+}
+
+.fc-matriz__celda {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  padding: var(--space-3);
+  background: var(--color-background-card);
+  border-radius: var(--radius-card);
+}
+
+/* La historia trae su propio fondo y margen: dentro de la celda no hacen falta. */
+.fc-matriz__celda .docs-story,
+.fc-matriz__celda .docs-story > div {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+/* ───────────── Anatomía ───────────── */
+
+.fc-anatomia {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--space-8) * 3), 1fr));
+  gap: var(--space-5);
+  align-items: center;
+  margin-block: var(--space-4);
+}
+
+.fc-lienzo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6) var(--space-5);
+  background: var(--color-background-card);
+  border-radius: var(--radius-card);
+}
+
+.fc-partes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.fc-partes li {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.fc-numero {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-4);
+  height: var(--space-4);
+  border-radius: var(--radius-card);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  font: var(--text-pequeno);
+}
+
+/* ───────────── Tokens ───────────── */
+
+.fc-tokens {
+  list-style: none;
+  margin: var(--space-4) 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-8) * 2.5), 1fr));
+  gap: var(--space-4);
+}
+
+.fc-token {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.fc-token div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.fc-token__muestra,
+.fc-token__valor {
+  flex: none;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: var(--radius-control);
+  border: var(--border-width) solid var(--color-background-card);
+}
+
+.fc-token__valor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-background-card);
+  font: var(--text-pequeno);
+}
+
+/* ───────────── Uso ───────────── */
+
+.fc-uso,
+.fc-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--space-8) * 3), 1fr));
+  gap: var(--space-4);
+  margin-block: var(--space-4);
+}
+
+.fc-uso__tarjeta {
+  display: flex;
+  flex-direction: column;
+  border: var(--border-width) solid var(--color-background-card);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.fc-uso__ejemplo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: var(--space-4);
+  background: var(--color-background-card);
+}
+
+.fc-uso__ejemplo .docs-story,
+.fc-uso__ejemplo .docs-story > div {
+  background: transparent;
+  margin: 0;
+}
+
+.fc-uso__texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+}
+
+.fc-uso__titulo {
+  font: var(--text-boton);
+}
+
+.fc-uso__tarjeta--haz .fc-uso__titulo {
+  color: var(--color-success);
+}
+
+.fc-uso__tarjeta--no .fc-uso__titulo {
+  color: var(--color-error);
+}
+
+/* ───────────── Tarjetas y tablas de accesibilidad ───────────── */
+
+.fc-tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--color-background-card);
+  border-radius: var(--radius-card);
+}
+
+.fc-tarjeta--aviso {
+  margin-block: var(--space-4);
+}
+
+.fc-tarjeta__titulo {
+  font: var(--text-boton);
+}
+
+.fc-lista {
+  margin: 0;
+  padding-left: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.fc-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: var(--space-3) var(--space-5);
+}
+
+.fc-tabla th {
+  font: var(--text-pequeno);
+  color: var(--color-text-secondary);
+  text-align: left;
+}
+
+.fc-tabla th,
+.fc-tabla td {
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-bottom: var(--border-width) solid var(--color-background-card);
+  vertical-align: top;
+  background: var(--color-background-page);
+}
+
+.fc-historia {
+  font: var(--text-pequeno);
+  white-space: nowrap;
+}
+
+.fc-historia span {
+  color: var(--color-success);
+}

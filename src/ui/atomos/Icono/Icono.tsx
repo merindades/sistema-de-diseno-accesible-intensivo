@@ -41,3 +41,21 @@ export function IconoPapelera() {
     </Icono>
   )
 }
+
+/** Figma: Icono/Correcto. La marca de la Casilla marcada. */
+export function IconoCorrecto() {
+  return (
+    <Icono>
+      <path d="M5 12.5L9.5 17L19 7.5" />
+    </Icono>
+  )
+}
+
+/** Figma: Icono/Menos. La marca de la Casilla indeterminada. */
+export function IconoMenos() {
+  return (
+    <Icono>
+      <path d="M6 12H18" />
+    </Icono>
+  )
+}

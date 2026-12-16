@@ -1,0 +1,12 @@
+[
+  {"query": "crea la Casilla en Storybook, que ya está en Figma", "should_trigger": true},
+  {"query": "pasa el Enlace a código con sus historias", "should_trigger": true},
+  {"query": "programa el Campo de texto siguiendo la ficha de figma", "should_trigger": true},
+  {"query": "haz las historias y la documentación del Deslizador", "should_trigger": true},
+  {"query": "añade el estado Error a la Casilla en código", "should_trigger": true},
+  {"query": "créame un interruptor nuevo en Figma con su ficha", "should_trigger": false},
+  {"query": "actualiza tokens.css, he cambiado un color en las variables de Figma", "should_trigger": false},
+  {"query": "el storybook no arranca, me sale un error en la terminal", "should_trigger": false},
+  {"query": "revisa el contraste de los colores de la paleta", "should_trigger": false},
+  {"query": "sube los cambios a GitHub y abre una PR", "should_trigger": false}
+]

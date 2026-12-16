@@ -4,8 +4,26 @@
     {
       "name": "storybook",
       "runtimeExecutable": "/usr/local/bin/npm",
-      "runtimeArgs": ["run", "storybook", "--", "--no-open"],
+      "runtimeArgs": [
+        "run",
+        "storybook",
+        "--",
+        "--no-open"
+      ],
       "port": 6006
+    },
+    {
+      "name": "storybook-6007",
+      "runtimeExecutable": "/usr/local/bin/npm",
+      "runtimeArgs": [
+        "run",
+        "storybook",
+        "--",
+        "--no-open",
+        "-p",
+        "6007"
+      ],
+      "port": 6007
     }
   ]
 }
