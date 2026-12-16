@@ -1,1 +1,1 @@
-export { IconoCerrar, IconoPapelera } from './Icono'
+export { IconoCerrar, IconoCorrecto, IconoMenos, IconoPapelera } from './Icono'

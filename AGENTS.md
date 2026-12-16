@@ -56,18 +56,20 @@ Los tokens están en `src/tokens/tokens.css` y salen de las tres colecciones de 
 ```bash
 npm run storybook        # Storybook en http://localhost:6006
 npm run build-storybook  # Storybook estático en storybook-static/
+npm run test-storybook   # Prueba todas las historias: teclado, foco y accesibilidad (axe)
 npm run build            # Comprueba tipos (tsc) y compila
 npm run lint             # Revisión de código con oxlint
 ```
 
 **Storybook se abre en el navegador interno de Claude Code**, no desde la Terminal: usa la configuración `storybook` de `.claude/launch.json`.
-Antes de arrancarlo, comprueba que el puerto 6006 está libre para no lanzar dos a la vez.
+Antes de arrancarlo, comprueba que el puerto 6006 está libre para no lanzar dos a la vez. Si lo ocupa el Storybook de otra sesión, usa `storybook-6007`.
 
 ## Estructura
 
 ```
 .claude/skills/
-  crear-componente-figma/  # Receta para crear componentes en Figma
+  crear-componente-figma/    # Receta para crear componentes en Figma
+  pasar-componente-a-codigo/ # Receta para pasarlas a código y a Storybook
 .storybook/
   main.ts            # Dónde buscar historias y qué addons cargar
   preview.tsx        # Configuración global: addons, tokens y fuente
@@ -75,6 +77,7 @@ src/
   tokens/
     tokens.css       # Variables de Figma convertidas a CSS
   docs/              # Páginas de documentación de Storybook (Fundamentos…)
+    componente/      # Ficha y bloques de las páginas de cada componente
   ui/                # Componentes del sistema, ordenados por Atomic Design
     index.ts         # Exporta todos: import { Boton } from './ui', como indica Figma
     atomos/          # Un componente por carpeta
@@ -115,12 +118,13 @@ La página *Documentación* de Figma fija qué componente de código corresponde
 Cada componente va en su propia carpeta:
 
 ```
-src/ui/atomos/Boton/
-  Boton.tsx          # El componente
-  Boton.css          # Sus estilos, solo con tokens
-  Boton.stories.tsx  # Sus historias en Storybook
-  Boton.mdx          # Su documentación, a partir de la ficha ↳ de Figma
-  index.ts           # export { Boton } from './Boton'
+src/ui/atomos/Casilla/
+  Casilla.ficha.ts      # Su especificación: Figma, patrón de la APG, teclado y ARIA. Va primero
+  Casilla.tsx           # El componente
+  Casilla.css           # Sus estilos, solo con tokens
+  Casilla.stories.tsx   # Una historia por variante y una prueba por tecla y atributo ARIA
+  Casilla.mdx           # Su documentación, con los bloques de src/docs/componente
+  index.ts              # export { Casilla } from './Casilla'
 ```
 
 Normas:
@@ -128,8 +132,17 @@ Normas:
 1. **Nombres de Figma.** El nombre del componente es el de la tabla de arriba. Las props y sus valores se llaman como las propiedades y variantes del componente en Figma. En código van sin tildes ni espacios y empiezan en minúscula: *Mostrar icono* → `mostrarIcono`, *Variante: Principal* → `variante="principal"`. Lee la ficha ↳ del componente antes de empezar.
 2. **Props tipadas** con una `interface` y un comentario JSDoc en cada prop; Storybook usa esos comentarios en la tabla de Docs.
 3. **Solo tokens en el CSS**: colores con roles (`--color-*`), espacios con `--space-*`, radios con `--radius-*`, etc.
-4. **Historias**: una por cada variante o estado de Figma (por defecto, desactivado, error…), y una página `.mdx` enlazada con `<Meta of={…} />`. Usa el Botón como modelo.
+4. **Historias**: una por cada variante o estado de Figma (por defecto, desactivado, error…), y una página `.mdx` enlazada con `<Meta of={…} />`. Usa la Casilla como modelo: es la primera hecha con la skill. El Botón es anterior y aún no tiene ficha.
 5. **Exporta** cada componente nuevo desde `src/ui/index.ts`.
+
+## Pasar componentes a código
+
+Para pasar una componente de Figma a código y a Storybook, sigue la receta de `.claude/skills/pasar-componente-a-codigo/SKILL.md`. Claude Code la carga sola; los demás asistentes tienen que leer ese archivo antes de empezar.
+
+- **Antes del código se lee su patrón de la APG** (https://www.w3.org/WAI/ARIA/apg/patterns/) y se copia a la ficha `Nombre.ficha.ts`: teclas, roles, estados y propiedades.
+- Cada tecla y cada atributo ARIA de la ficha tiene una historia con `play` que lo prueba.
+- Si React Aria hace algo distinto de la APG, manda React Aria y la diferencia se explica en la ficha y en la documentación (decisión de la dueña del proyecto).
+- El script `revisar.mjs` de la skill compara la componente con su ficha.
 
 ## Crear componentes en Figma
 
@@ -142,7 +155,7 @@ Para crear una componente nueva en Figma, o ampliar una que ya existe, sigue la 
 ## Accesibilidad (obligatoria)
 
 - Todo control tiene **nombre accesible**; cuál es y de dónde sale lo indica la ficha del componente en Figma.
-- Revisa el panel **Accessibility** de Storybook en cada historia nueva y corrige lo que marque.
+- Revisa el panel **Accessibility** de Storybook en cada historia nueva y corrige lo que marque. axe está en modo `'error'` (`.storybook/preview.tsx`): una incidencia hace fallar la prueba. No se rebaja a `'todo'`.
 - Contraste mínimo WCAG AA: 4.5:1 para texto normal y 3:1 para texto grande, iconos y bordes.
 - Foco visible siempre: contorno de `--focus-width` con `--color-focus`, separado `--focus-offset`. No se quita nunca.
 - Área de pulsación mínima: `--target-min` (44 × 44 px).
@@ -158,5 +171,5 @@ Para crear una componente nueva en Figma, o ampliar una que ya existe, sigue la 
 
 - Node está instalado en `/usr/local/bin`. Si `node` no aparece, añade esa ruta al `PATH`.
 - `typescript` apunta a TypeScript 6 (`npm:@typescript/typescript6`) porque Storybook lo necesita para leer las props. El comando `tsc` usa TypeScript 7 (`@typescript/native`). Mantén las dos entradas.
-- `@storybook/addon-vitest` está instalado, pero los tests de componentes aún **no están configurados**: el botón "Run tests" de Storybook no funciona todavía.
+- Las pruebas de componentes funcionan con `@storybook/addon-vitest` (`vitest.config.ts`): cada historia se abre en Chromium, se ejecuta su `play` y se pasa axe. Lo usan el botón "Run tests" de Storybook y `npm run test-storybook`. La primera vez en un ordenador nuevo hay que instalar el navegador de pruebas con `npx playwright install chromium`.
 - **Excepción a «solo tokens»:** el borde de 1 px del Botón secundario no tiene variable en Figma (`border/width` vale 2 px). Está en `--boton-borde`, en `Boton.css`, por decisión de la dueña del proyecto. Cuando exista la variable, se sustituye. En las componentes nuevas de Figma vale la misma regla: borde de 1 px sin variable. Las cajas y círculos que se marcan (Casilla, Botón de opción) sí usan `border/width`, 2 px.

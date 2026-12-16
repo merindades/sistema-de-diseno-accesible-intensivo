@@ -1,0 +1,90 @@
+import { Canvas, Controls, Meta, Source, Story } from '@storybook/addon-docs/blocks'
+import {
+  Anatomia,
+  Aria,
+  Diferencias,
+  FigmaACodigo,
+  Matriz,
+  Patron,
+  PruebaManual,
+  Resumen,
+  Teclado,
+  Tokens,
+  Uso,
+} from '../../../docs/componente/bloques'
+import { ficha } from './Casilla.ficha'
+import * as S from './Casilla.stories'
+
+<Meta of={S} />
+
+# Casilla
+
+<Resumen ficha={ficha} />
+
+<Canvas of={S.SinMarcar} />
+
+<Controls of={S.SinMarcar} />
+
+## Variantes
+
+Tres marcas por cuatro estados, como en Figma. Cada celda es una historia: puedes abrirla en el menú de la izquierda.
+
+<Matriz
+  columnas={['Normal', 'Foco', 'Desactivada', 'Error']}
+  filas={[
+    { nombre: 'Sin marcar', historias: [S.SinMarcar, S.SinMarcarFoco, S.SinMarcarDesactivada, S.SinMarcarError] },
+    { nombre: 'Marcada', historias: [S.Marcada, S.MarcadaFoco, S.MarcadaDesactivada, S.MarcadaError] },
+    { nombre: 'Indeterminada', historias: [S.Indeterminada, S.IndeterminadaFoco, S.IndeterminadaDesactivada, S.IndeterminadaError] },
+  ]}
+/>
+
+## Anatomía
+
+<Anatomia ficha={ficha}>
+  <Story of={S.SinMarcarError} />
+</Anatomia>
+
+## Tokens
+
+Todo lo que se ve sale de estas variables de Figma. Ningún color ni medida está escrito a mano.
+
+<Tokens ficha={ficha} />
+
+## Uso
+
+<Uso ficha={ficha} haz={<Story of={S.UsoHaz} />} noHagas={<Story of={S.UsoNoHagas} />} />
+
+## Accesibilidad
+
+<Patron ficha={ficha} />
+
+### Teclado
+
+Cada tecla tiene una historia que la prueba. Si alguna deja de funcionar, la prueba falla en «Run tests».
+
+<Teclado ficha={ficha} />
+
+### Roles, estados y propiedades
+
+<Aria ficha={ficha} />
+
+### Diferencias con la APG
+
+<Diferencias ficha={ficha} />
+
+<PruebaManual ficha={ficha} />
+
+## En código
+
+Está construida sobre `CheckboxField` y `CheckboxButton` de React Aria, que usan un `input type="checkbox"` nativo oculto a la vista.
+
+<Source
+  language="tsx"
+  dark
+  code={`import { Casilla } from './ui'
+
+<Casilla etiqueta="Es para regalo" onChange={setRegalo} />
+<Casilla etiqueta="Acepto las condiciones" isRequired isInvalid={!acepta} textoError="Marca la casilla para continuar" />`}
+/>
+
+<FigmaACodigo ficha={ficha} />

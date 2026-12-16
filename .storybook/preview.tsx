@@ -16,8 +16,10 @@ export default definePreview({
       },
     },
     a11y: {
-      // 'todo' muestra las incidencias de accesibilidad sin hacer fallar los tests
-      test: 'todo',
+      // 'error': una incidencia de axe hace fallar la prueba de la historia,
+      // en el botón «Run tests» y en `npm run test-storybook`.
+      // No lo bajes a 'todo' para que una prueba pase: corrige la componente.
+      test: 'error',
     },
   },
 });
