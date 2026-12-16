@@ -66,6 +66,8 @@ Antes de arrancarlo, comprueba que el puerto 6006 está libre para no lanzar dos
 ## Estructura
 
 ```
+.claude/skills/
+  crear-componente-figma/  # Receta para crear componentes en Figma
 .storybook/
   main.ts            # Dónde buscar historias y qué addons cargar
   preview.tsx        # Configuración global: addons, tokens y fuente
@@ -129,6 +131,14 @@ Normas:
 4. **Historias**: una por cada variante o estado de Figma (por defecto, desactivado, error…), y una página `.mdx` enlazada con `<Meta of={…} />`. Usa el Botón como modelo.
 5. **Exporta** cada componente nuevo desde `src/ui/index.ts`.
 
+## Crear componentes en Figma
+
+Para crear una componente nueva en Figma, o ampliar una que ya existe, sigue la receta de `.claude/skills/crear-componente-figma/SKILL.md`. Claude Code la carga sola; los demás asistentes tienen que leer ese archivo antes de empezar.
+
+- Explica cómo se construyen el maestro, la «Ficha del componente» y la fila de *Documentación*, y trae scripts para dibujarlas y revisarlas.
+- Llega solo hasta Figma. Pasar la componente a código es un paso aparte, con las normas de *Componentes*.
+- Toda componente nace como «Borrador · 0.1». Pasarla a «Estable · 1.0» lo decide la dueña del proyecto.
+
 ## Accesibilidad (obligatoria)
 
 - Todo control tiene **nombre accesible**; cuál es y de dónde sale lo indica la ficha del componente en Figma.
@@ -149,4 +159,4 @@ Normas:
 - Node está instalado en `/usr/local/bin`. Si `node` no aparece, añade esa ruta al `PATH`.
 - `typescript` apunta a TypeScript 6 (`npm:@typescript/typescript6`) porque Storybook lo necesita para leer las props. El comando `tsc` usa TypeScript 7 (`@typescript/native`). Mantén las dos entradas.
 - `@storybook/addon-vitest` está instalado, pero los tests de componentes aún **no están configurados**: el botón "Run tests" de Storybook no funciona todavía.
-- **Excepción a «solo tokens»:** el borde de 1 px del Botón secundario no tiene variable en Figma (`border/width` vale 2 px). Está en `--boton-borde`, en `Boton.css`, por decisión de la dueña del proyecto. Cuando exista la variable, se sustituye.
+- **Excepción a «solo tokens»:** el borde de 1 px del Botón secundario no tiene variable en Figma (`border/width` vale 2 px). Está en `--boton-borde`, en `Boton.css`, por decisión de la dueña del proyecto. Cuando exista la variable, se sustituye. En las componentes nuevas de Figma vale la misma regla: borde de 1 px sin variable. Las cajas y círculos que se marcan (Casilla, Botón de opción) sí usan `border/width`, 2 px.

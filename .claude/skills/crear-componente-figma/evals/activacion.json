@@ -1,0 +1,12 @@
+[
+  {"query": "créame un interruptor en nuestro figma, para activar los avisos de nuevas obras", "should_trigger": true},
+  {"query": "nos falta un selector desplegable en el sistema de diseño, para elegir el tamaño del marco", "should_trigger": true},
+  {"query": "haz la ficha de la componente Migas de pan en Figma, con todos sus apartados", "should_trigger": true},
+  {"query": "añade el estado Cargando al Botón en Figma", "should_trigger": true},
+  {"query": "diseña una etiqueta pequeña que diga «Nuevo» o «Agotado», que quede igual que las demás componentes", "should_trigger": true},
+  {"query": "pasa el Enlace de Figma a código, con sus historias en Storybook", "should_trigger": false},
+  {"query": "diseña en Figma la pantalla de pago usando las componentes que ya tenemos", "should_trigger": false},
+  {"query": "el Botón secundario en Storybook tiene un borde distinto al de Figma, ¿por qué?", "should_trigger": false},
+  {"query": "actualiza tokens.css, que he cambiado un color en las variables de Figma", "should_trigger": false},
+  {"query": "añade una historia de Storybook para el Botón desactivado", "should_trigger": false}
+]
